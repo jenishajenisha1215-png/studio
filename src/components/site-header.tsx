@@ -21,7 +21,7 @@ export function SiteHeader() {
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="hover:bg-primary/90">
+              <Button variant="ghost" size="icon">
                 <Menu />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
@@ -32,10 +32,10 @@ export function SiteHeader() {
                         <span className="font-bold text-2xl text-primary">ShopWave</span>
                     </Link>
                     <nav className="flex flex-col gap-4 text-lg">
-                        <Link href="/">Home</Link>
-                        <Link href="/admin">Admin</Link>
-                        <Link href="/cart">Cart</Link>
-                        <Link href="/wishlist">Wishlist</Link>
+                        <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+                        <Link href="/admin" className="hover:text-primary transition-colors">Admin</Link>
+                        <Link href="/cart" className="hover:text-primary transition-colors">Cart</Link>
+                        <Link href="/wishlist" className="hover:text-primary transition-colors">Wishlist</Link>
                     </nav>
                 </div>
             </SheetContent>
@@ -43,12 +43,12 @@ export function SiteHeader() {
         </div>
         
         {/* Desktop Logo */}
-        <Link href="/" className="hidden md:flex items-center gap-2 border-2 border-transparent hover:border-white p-2 rounded-md">
+        <Link href="/" className="hidden md:flex items-center gap-2 p-2 rounded-md transition-colors hover:bg-primary/80">
             <span className="font-bold text-2xl">ShopWave</span>
         </Link>
         
         {/* Deliver to */}
-        <div className="hidden sm:flex items-center gap-2 border-2 border-transparent hover:border-white p-2 rounded-md cursor-pointer">
+        <div className="hidden sm:flex items-center gap-2 p-2 rounded-md cursor-pointer transition-colors hover:bg-primary/80">
             <MapPin className="h-5 w-5"/>
             <div className='flex flex-col -space-y-1'>
                 <span className='text-xs text-stone-300'>Deliver to</span>
@@ -68,18 +68,18 @@ export function SiteHeader() {
         
         {/* Right side icons */}
         <div className="flex items-center gap-2">
-            <Link href="/login" className="hidden md:flex flex-col -space-y-1 border-2 border-transparent hover:border-white p-2 rounded-md">
+            <Link href="/login" className="hidden md:flex flex-col -space-y-1 p-2 rounded-md transition-colors hover:bg-primary/80">
                 <span className='text-xs'>Hello, sign in</span>
                 <span className='font-bold text-sm'>Account & Lists</span>
             </Link>
             
-             <Link href="/wishlist" className="hidden md:flex flex-col -space-y-1 border-2 border-transparent hover:border-white p-2 rounded-md">
+             <Link href="/wishlist" className="hidden md:flex flex-col -space-y-1 p-2 rounded-md transition-colors hover:bg-primary/80">
                 <span className='text-xs'>Returns</span>
                 <span className='font-bold text-sm'>& Orders</span>
             </Link>
 
             <CartSheet>
-                <Button variant="ghost" className="flex items-end gap-1 border-2 border-transparent hover:border-white p-2 rounded-md relative hover:bg-primary/90">
+                <Button variant="ghost" className="flex items-end gap-1 p-2 rounded-md relative">
                     <ShoppingCart className="h-7 w-7" />
                     <span className="hidden lg:block font-bold text-sm">Cart</span>
                     {cartCount > 0 && (
