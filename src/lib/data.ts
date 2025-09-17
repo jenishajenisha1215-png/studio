@@ -52,7 +52,7 @@ export const products: Product[] = [
     description: 'A durable and stylish leather backpack with multiple compartments for all your essentials.',
     price: 179.99,
     category: 'Accessories',
-    imageUrl: 'https://picsum.photos/seed/6/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnt7hK0wLzJvLM6klC7ckYXQauplUSJ5_9AQ&s',
     imageHint: 'leather backpack'
   },
     {
