@@ -1,18 +1,16 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Heart, User, Search, Menu, Package, MapPin } from 'lucide-react';
+import { ShoppingCart, Menu, Search, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/hooks/use-cart';
-import { useWishlist } from '@/hooks/use-wishlist';
 import { CartSheet } from './cart-sheet';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 
 export function SiteHeader() {
   const { cartCount } = useCart();
-  const { wishlistCount } = useWishlist();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">

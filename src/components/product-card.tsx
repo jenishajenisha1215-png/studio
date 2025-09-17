@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, ShoppingCart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { Button } from './ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/card';
@@ -51,6 +51,15 @@ export function ProductCard({ product }: ProductCardProps) {
             className="object-contain transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={product.imageHint}
           />
+           <Button
+            size="icon"
+            variant="ghost"
+            className="absolute top-2 right-2 rounded-full h-9 w-9 bg-white/80 backdrop-blur-sm hover:bg-white"
+            onClick={handleWishlistToggle}
+            aria-label="Toggle Wishlist"
+          >
+            <Heart className={cn("h-5 w-5 text-gray-500", isProductInWishlist && 'fill-red-500 text-red-500')} />
+          </Button>
         </CardHeader>
         <CardContent className="pt-4 flex-1 px-4">
           <CardTitle className="text-base font-medium leading-tight mt-1 group-hover:text-primary transition-colors">{product.name}</CardTitle>
