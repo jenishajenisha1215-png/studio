@@ -104,7 +104,7 @@ export const products: Product[] = [
     description: 'A soft and comfortable 100% cotton t-shirt. A wardrobe essential, perfect for everyday wear.',
     price: 24.99,
     category: 'Apparel',
-    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4fQ1Ie5x-270CTOa_2Sot3F2Yh-ZkLzDA&s',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrryRddXToBofvGg_V7EP_Nxfbs3FXb_ETnw&s',
     imageHint: 't-shirt',
     reviews: [
       { id: 'r11', author: 'Casey Jones', rating: 5, text: 'Super soft and fits perfectly. I bought it in three colors!', date: '2024-07-01' },
