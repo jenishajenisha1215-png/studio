@@ -41,39 +41,24 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/product/${product.id}`} className="group outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg">
-      <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-        <CardHeader className="p-0 relative">
-          <div className="aspect-square w-full relative">
-            <Image
-              src={product.imageUrl}
-              alt={product.name}
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              data-ai-hint={product.imageHint}
-            />
-          </div>
-          <Button
-            size="icon"
-            variant="secondary"
-            className={cn("absolute top-3 right-3 rounded-full h-9 w-9 bg-background/70 hover:bg-background", 
-              isProductInWishlist ? "text-destructive hover:bg-destructive/10" : "text-foreground"
-            )}
-            onClick={handleWishlistToggle}
-          >
-            <Heart className={cn("h-5 w-5", isProductInWishlist && "fill-current")} />
-            <span className="sr-only">Add to wishlist</span>
-          </Button>
+      <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl border-none shadow-none hover:shadow-none">
+        <CardHeader className="p-0 relative bg-gray-100 rounded-lg flex items-center justify-center aspect-square">
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            width={200}
+            height={200}
+            className="object-contain transition-transform duration-300 group-hover:scale-105"
+            data-ai-hint={product.imageHint}
+          />
         </CardHeader>
-        <CardContent className="pt-4 flex-1">
-          <p className="text-sm text-muted-foreground">{product.category}</p>
-          <CardTitle className="text-lg font-medium leading-tight mt-1 group-hover:text-primary transition-colors">{product.name}</CardTitle>
+        <CardContent className="pt-4 flex-1 px-1">
+          <CardTitle className="text-base font-normal leading-tight mt-1 group-hover:text-accent-foreground transition-colors">{product.name}</CardTitle>
+          <p className="text-lg font-bold mt-1">${product.price.toFixed(2)}</p>
         </CardContent>
-        <CardFooter className="flex justify-between items-center">
-          <p className="text-xl font-bold text-primary">${product.price.toFixed(2)}</p>
-          <Button onClick={handleAddToCart} variant="outline" className="hover:bg-primary hover:text-primary-foreground border-primary text-primary">
-            <ShoppingCart className="mr-2 h-4 w-4" />
-            Add
+        <CardFooter className="px-1">
+          <Button onClick={handleAddToCart} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg">
+            Add to Cart
           </Button>
         </CardFooter>
       </Card>
