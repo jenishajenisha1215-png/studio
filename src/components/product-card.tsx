@@ -11,6 +11,7 @@ import { useCart } from '@/hooks/use-cart';
 import { useWishlist } from '@/hooks/use-wishlist';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { StarRating } from './ui/star-rating';
 
 interface ProductCardProps {
   product: Product;
@@ -22,6 +23,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const { toast } = useToast();
 
   const isProductInWishlist = isInWishlist(product.id);
+
+  const averageRating = product.reviews.length > 0
+    ? product.reviews.reduce((acc, review) => acc + review.rating, 0) / product.reviews.length
+    : 0;
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -64,6 +69,14 @@ export function ProductCard({ product }: ProductCardProps) {
         </CardHeader>
         <CardContent className="pt-4 flex-1 px-4">
           <CardTitle className="text-lg font-medium leading-snug mt-1 group-hover:text-primary transition-colors">{product.name}</CardTitle>
+          <div className="flex items-center gap-2 mt-2">
+            {averageRating > 0 && (
+              <>
+                <StarRating rating={averageRating} size={16} />
+                <span className="text-xs text-muted-foreground">({product.reviews.length})</span>
+              </>
+            )}
+          </div>
           <p className="text-lg font-bold mt-1">${product.price.toFixed(2)}</p>
         </CardContent>
         <CardFooter className="px-4 pb-4">

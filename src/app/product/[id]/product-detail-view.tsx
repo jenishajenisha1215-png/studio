@@ -7,14 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Heart, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Heart, ShoppingCart, Sparkles } from 'lucide-react';
 import { useCart } from '@/hooks/use-cart';
 import { useWishlist } from '@/hooks/use-wishlist';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import type { Product, Review } from '@/lib/types';
+import type { Product } from '@/lib/types';
 import { answerProductQuestion } from '@/ai/flows/answer-product-question';
+import { StarRating } from '@/components/ui/star-rating';
 
 function ProductQuestionAI({ product }: { product: Product }) {
   const [question, setQuestion] = useState('');
@@ -66,22 +67,6 @@ function ProductQuestionAI({ product }: { product: Product }) {
         )}
       </CardContent>
     </Card>
-  );
-}
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex items-center">
-      {[...Array(5)].map((_, i) => (
-        <Star
-          key={i}
-          className={cn(
-            'h-5 w-5',
-            i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
-          )}
-        />
-      ))}
-    </div>
   );
 }
 
