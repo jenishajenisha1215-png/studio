@@ -82,7 +82,7 @@ export function CartView() {
               <span>Calculated at checkout</span>
             </div>
             <Separator />
-            <div className="flex justify-between font-bold text-lg">
+            <div className="flex justify-between font-bold text-lg pt-4">
               <span>Total</span>
               <span>${cartTotal.toFixed(2)}</span>
             </div>
