@@ -146,7 +146,7 @@ export const products: Product[] = [
     description: 'Lightweight and comfortable running shoes, perfect for your daily workout. Breathable mesh upper and cushioned sole.',
     price: 89.99,
     category: 'Footwear',
-    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3fB3-6q-d3gZ_O-Y_d-JnJBEwqmaX8hQfg&s',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSSHW2PjOlM-nsfQQQ5mu3RPMszsPbNECNqw&s',
     imageHint: 'running shoes',
     reviews: [
       { id: 'r18', author: 'Mike P.', rating: 5, text: 'So comfortable and light! Great for my morning runs.', date: '2024-07-18' },
