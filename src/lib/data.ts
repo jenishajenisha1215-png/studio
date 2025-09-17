@@ -140,4 +140,17 @@ export const products: Product[] = [
       { id: 'r17', author: 'Emily Johnson', rating: 4, text: 'I love the classic look of this watch. The leather strap is a bit stiff at first but softens up nicely.', date: '2024-07-16' },
     ],
   },
+  {
+    id: '12',
+    name: 'Running Shoes',
+    description: 'Lightweight and comfortable running shoes, perfect for your daily workout. Breathable mesh upper and cushioned sole.',
+    price: 89.99,
+    category: 'Footwear',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3fB3-6q-d3gZ_O-Y_d-JnJBEwqmaX8hQfg&s',
+    imageHint: 'running shoes',
+    reviews: [
+      { id: 'r18', author: 'Mike P.', rating: 5, text: 'So comfortable and light! Great for my morning runs.', date: '2024-07-18' },
+      { id: 'r19', author: 'Laura B.', rating: 4, text: 'Good value for the price. They provide good support.', date: '2024-07-19' },
+    ],
+  },
 ];
