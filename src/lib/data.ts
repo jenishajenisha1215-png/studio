@@ -61,7 +61,7 @@ export const products: Product[] = [
     description: 'Stay connected and track your fitness goals with this feature-packed smartwatch. Syncs with your smartphone.',
     price: 249.99,
     category: 'Electronics',
-    imageUrl: 'https://picsum.photos/seed/7/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUZO8SuUc4VST5PSxUFJmMAU5u_Hu-OsHDuQ&s',
     imageHint: 'smartwatch'
   },
   {
