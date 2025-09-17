@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/hooks/use-cart';
 import { CartSheet } from './cart-sheet';
-import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
 import { useWishlist } from '@/hooks/use-wishlist';
 
 export function SiteHeader() {
@@ -34,6 +34,9 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                </SheetHeader>
                 <div className="py-8">
                     <Link href="/" className="flex items-center gap-2 mb-8">
                         <Waves className="h-7 w-7 text-primary" />
