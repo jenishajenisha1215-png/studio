@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -8,6 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from './ui/input';
 import { Trash2, ShoppingCart } from 'lucide-react';
+import { SheetClose } from './ui/sheet';
 
 export function CartSheet({ children }: { children: React.ReactNode }) {
   const { cartItems, removeFromCart, updateQuantity, cartTotal, cartCount } = useCart();
@@ -62,9 +64,11 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                         <span>Subtotal</span>
                         <span>${cartTotal.toFixed(2)}</span>
                     </div>
-                    <Button className="w-full" size="lg" asChild>
-                        <Link href="/cart">Proceed to Checkout</Link>
-                    </Button>
+                     <SheetClose asChild>
+                        <Button className="w-full" size="lg" asChild>
+                            <Link href="/checkout">Proceed to Checkout</Link>
+                        </Button>
+                    </SheetClose>
                 </div>
             </SheetFooter>
           </>

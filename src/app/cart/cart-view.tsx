@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -14,14 +15,6 @@ import type { CartItem } from '@/hooks/use-cart';
 export function CartView() {
   const { cartItems, clearCart, cartTotal, cartCount } = useCart();
   const { toast } = useToast();
-
-  const handleCheckout = () => {
-    toast({
-      title: "Checkout Initiated",
-      description: "This is a mock checkout process for demonstration.",
-    });
-    // In a real application, you would redirect to a payment gateway.
-  }
 
   if (cartCount === 0) {
     return (
@@ -88,8 +81,8 @@ export function CartView() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button size="lg" className="w-full" onClick={handleCheckout}>
-              Proceed to Checkout
+            <Button size="lg" className="w-full" asChild>
+              <Link href="/checkout">Proceed to Checkout</Link>
             </Button>
           </CardFooter>
         </Card>
