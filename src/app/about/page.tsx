@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className="mt-12 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-lg border">
             <Image
-              src="https://picsum.photos/seed/shopping-app/800/600"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaFIzD71vGWgLDxs3xhVlCntiIIhDVgCkKhg&s"
               alt="Online shopping with DobbyShop"
               fill
               className="object-cover"
