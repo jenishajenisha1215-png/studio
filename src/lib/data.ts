@@ -1,3 +1,4 @@
+
 import type { Product } from './types';
 
 export const products: Product[] = [
@@ -72,7 +73,9 @@ export const products: Product[] = [
     category: 'Accessories',
     imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnt7hK0wLzJvLM6klC7ckYXQauplUSJ5_9AQ&s',
     imageHint: 'leather backpack',
-    reviews: [],
+    reviews: [
+      { id: 'r13', author: 'Chris Taylor', rating: 4, text: 'Great backpack for daily use. High quality leather.', date: '2024-07-05' },
+    ],
   },
     {
     id: '7',
