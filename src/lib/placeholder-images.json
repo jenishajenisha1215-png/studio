@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A beautiful handcrafted acoustic guitar.",
+      "imageUrl": "https://picsum.photos/seed/1/600/600",
+      "imageHint": "acoustic guitar"
+    },
+    {
+      "id": "2",
+      "description": "Noise-cancelling wireless headphones.",
+      "imageUrl": "https://picsum.photos/seed/2/600/600",
+      "imageHint": "headphones"
+    },
+    {
+      "id": "3",
+      "description": "A sleek and stylish bookshelf.",
+      "imageUrl": "https://picsum.photos/seed/3/600/600",
+      "imageHint": "bookshelf"
+    },
+    {
+      "id": "4",
+      "description": "A professional-grade espresso machine.",
+      "imageUrl": "https://picsum.photos/seed/4/600/600",
+      "imageHint": "espresso machine"
+    },
+    {
+      "id": "5",
+      "description": "A premium, non-slip yoga mat.",
+      "imageUrl": "https://picsum.photos/seed/5/600/600",
+      "imageHint": "yoga mat"
+    },
+    {
+      "id": "6",
+      "description": "A durable and stylish leather backpack.",
+      "imageUrl": "https://picsum.photos/seed/6/600/600",
+      "imageHint": "leather backpack"
+    },
+    {
+      "id": "7",
+      "description": "A feature-packed smartwatch.",
+      "imageUrl": "https://picsum.photos/seed/7/600/600",
+      "imageHint": "smartwatch"
+    },
+    {
+      "id": "8",
+      "description": "A set of four beautifully designed ceramic mugs.",
+      "imageUrl": "https://picsum.photos/seed/8/600/600",
+      "imageHint": "ceramic mugs"
+    }
+  ]
 }
