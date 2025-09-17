@@ -18,7 +18,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
       <div className="container flex h-16 items-center gap-4">
         {/* Mobile Menu & Logo */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -44,10 +44,15 @@ export function SiteHeader() {
         </div>
         
         {/* Desktop Logo */}
-        <Link href="/" className="hidden md:flex items-center gap-2 p-2 rounded-md transition-colors hover:bg-primary/80">
+        <Link href="/" className="hidden lg:flex items-center gap-2 p-2 rounded-md transition-colors hover:bg-primary/80">
             <span className="font-bold text-2xl">ShopWave</span>
         </Link>
         
+        <nav className="hidden lg:flex items-center gap-2 text-sm font-medium">
+            <Link href="/about" className="p-2 rounded-md transition-colors hover:bg-primary/80">About Us</Link>
+            <Link href="/admin" className="p-2 rounded-md transition-colors hover:bg-primary/80">Admin</Link>
+        </nav>
+
         {/* Deliver to */}
         <div className="hidden sm:flex items-center gap-2 p-2 rounded-md cursor-pointer transition-colors hover:bg-primary/80">
             <MapPin className="h-5 w-5"/>
