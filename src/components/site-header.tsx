@@ -1,40 +1,50 @@
+
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Menu, Search, MapPin } from 'lucide-react';
+import { ShoppingCart, Menu, Search, Heart, User, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/hooks/use-cart';
 import { CartSheet } from './cart-sheet';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { useWishlist } from '@/hooks/use-wishlist';
 
 export function SiteHeader() {
   const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About Us' },
+    { href: '/admin', label: 'Admin' },
+  ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
+    <header className="sticky top-0 z-50 w-full border-b bg-background shadow-sm">
       <div className="container flex h-16 items-center gap-4">
-        {/* Mobile Menu & Logo */}
+        {/* Mobile Menu */}
         <div className="lg:hidden">
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu />
+                <Menu className="h-6 w-6" />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="bg-background text-foreground">
+            <SheetContent side="left">
                 <div className="py-8">
                     <Link href="/" className="flex items-center gap-2 mb-8">
+                        <Waves className="h-7 w-7 text-primary" />
                         <span className="font-bold text-2xl text-primary">ShopWave</span>
                     </Link>
                     <nav className="flex flex-col gap-4 text-lg">
-                        <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-                        <Link href="/about" className="hover:text-primary transition-colors">About Us</Link>
-                        <Link href="/admin" className="hover:text-primary transition-colors">Admin</Link>
-                        <Link href="/cart" className="hover:text-primary transition-colors">Cart</Link>
-                        <Link href="/wishlist" className="hover:text-primary transition-colors">Wishlist</Link>
+                        {[...navLinks, {href: '/cart', label: 'Cart'}, {href: '/wishlist', label: 'Wishlist'}].map(link => (
+                            <Link key={link.href} href={link.href} className="hover:text-primary transition-colors p-2 rounded-md">
+                                {link.label}
+                            </Link>
+                        ))}
                     </nav>
                 </div>
             </SheetContent>
@@ -42,52 +52,57 @@ export function SiteHeader() {
         </div>
         
         {/* Desktop Logo */}
-        <Link href="/" className="hidden lg:flex items-center gap-2 p-2 rounded-md transition-colors hover:bg-primary/80">
-            <span className="font-bold text-2xl">ShopWave</span>
+        <Link href="/" className="hidden lg:flex items-center gap-2">
+            <Waves className="h-7 w-7 text-primary" />
+            <span className="font-bold text-2xl text-primary">ShopWave</span>
         </Link>
         
-        <nav className="hidden lg:flex items-center gap-2 text-sm font-medium">
-            <Link href="/about" className="p-2 rounded-md transition-colors hover:bg-primary/80">About Us</Link>
-            <Link href="/admin" className="p-2 rounded-md transition-colors hover:bg-primary/80">Admin</Link>
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-2 text-sm font-medium ml-6">
+            {navLinks.map(link => (
+                 <Link key={link.href} href={link.href} className="p-2 rounded-md transition-colors text-muted-foreground hover:text-foreground">
+                    {link.label}
+                </Link>
+            ))}
         </nav>
 
-        {/* Deliver to */}
-        <div className="hidden sm:flex items-center gap-2 p-2 rounded-md cursor-pointer transition-colors hover:bg-primary/80">
-            <MapPin className="h-5 w-5"/>
-            <div className='flex flex-col -space-y-1'>
-                <span className='text-xs text-stone-300'>Deliver to</span>
-                <span className='text-sm font-bold'>New York</span>
-            </div>
-        </div>
-
         {/* Search Bar */}
-        <div className="flex-1 flex items-center">
-            <div className="w-full relative">
-                <Input placeholder="Search ShopWave..." className="bg-white text-black rounded-r-none focus:ring-accent focus:ring-2 focus:ring-offset-0" />
-                <Button type="submit" size="icon" className="absolute right-0 top-0 rounded-l-none bg-accent hover:bg-accent/90">
-                    <Search className="h-5 w-5 text-accent-foreground" />
-                </Button>
+        <div className="flex-1 flex items-center justify-center px-4 lg:px-8">
+            <div className="w-full max-w-lg relative">
+                <Input placeholder="Search ShopWave..." className="bg-muted border-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-full pl-10" />
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    <Search className="h-5 w-5" />
+                </div>
             </div>
         </div>
         
         {/* Right side icons */}
         <div className="flex items-center gap-2">
-            <Link href="/login" className="hidden md:flex flex-col -space-y-1 p-2 rounded-md transition-colors hover:bg-primary/80">
-                <span className='text-xs'>Hello, sign in</span>
-                <span className='font-bold text-sm'>Account & Lists</span>
-            </Link>
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/login">
+                    <User className="h-6 w-6" />
+                    <span className="sr-only">Login</span>
+                </Link>
+            </Button>
             
-             <Link href="/wishlist" className="hidden md:flex flex-col -space-y-1 p-2 rounded-md transition-colors hover:bg-primary/80">
-                <span className='text-xs'>Returns</span>
-                <span className='font-bold text-sm'>& Orders</span>
-            </Link>
+             <Button variant="ghost" size="icon" className="relative" asChild>
+                <Link href="/wishlist">
+                    <Heart className="h-6 w-6" />
+                    <span className="sr-only">Wishlist</span>
+                    {wishlistCount > 0 && (
+                        <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">
+                            {wishlistCount}
+                        </Badge>
+                    )}
+                </Link>
+            </Button>
 
             <CartSheet>
-                <Button variant="ghost" className="flex items-end gap-1 p-2 rounded-md relative">
-                    <ShoppingCart className="h-7 w-7" />
-                    <span className="hidden lg:block font-bold text-sm">Cart</span>
+                <Button variant="ghost" size="icon" className="relative">
+                    <ShoppingCart className="h-6 w-6" />
+                    <span className="sr-only">Cart</span>
                     {cartCount > 0 && (
-                        <Badge variant="destructive" className="absolute top-0 right-1 lg:left-5 h-5 w-5 justify-center p-0 text-sm bg-accent text-accent-foreground">{cartCount}</Badge>
+                        <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">{cartCount}</Badge>
                     )}
                 </Button>
             </CartSheet>
