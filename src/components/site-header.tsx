@@ -21,6 +21,7 @@ export function SiteHeader() {
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About Us' },
     { href: '/admin', label: 'Admin' },
+    { href: '/wishlist', label: 'Wishlist' },
   ];
 
   return (
@@ -45,7 +46,7 @@ export function SiteHeader() {
                         <span className="font-bold text-2xl text-primary">DobbyShop</span>
                     </Link>
                     <nav className="flex flex-col gap-4 text-lg">
-                        {[...navLinks, {href: '/cart', label: 'Cart'}, {href: '/wishlist', label: 'Wishlist'}].map(link => (
+                        {[...navLinks, {href: '/cart', label: 'Cart'}].map(link => (
                             <Link key={link.href} href={link.href} className="hover:text-primary transition-colors p-2 rounded-md">
                                 {link.label}
                             </Link>
