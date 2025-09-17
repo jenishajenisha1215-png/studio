@@ -27,10 +27,10 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">Our Story</h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-justify">
               Founded in 2024, DobbyShop was created with one simple goal: to make shopping easy, enjoyable, and accessible for everyone. Our app brings you a vast collection of products—from the latest gadgets to fashion and daily essentials—all in one place.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-justify">
               With a user-friendly design and smooth navigation, DobbyShop helps you find, compare, and buy what you love quickly and securely. Whether you’re at home or on the go, our app delivers a seamless shopping experience with fast delivery and safe checkout.
             </p>
           </div>
