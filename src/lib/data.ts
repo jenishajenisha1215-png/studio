@@ -16,7 +16,7 @@ export const products: Product[] = [
     description: 'Experience immersive sound with these noise-cancelling wireless headphones. Long-lasting battery and comfortable fit.',
     price: 199.99,
     category: 'Electronics',
-    imageUrl: 'https://picsum.photos/seed/2/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSVBaiVgoSXlBlEeuqTBVmxFiv1yF_lJJExg&s',
     imageHint: 'headphones'
   },
   {
