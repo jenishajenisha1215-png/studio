@@ -44,7 +44,7 @@ export async function answerProductQuestion(
   }
 
   const { output } = await ai.generate({
-      prompt: `You are a friendly and helpful e-commerce assistant for a store called "ShopWave".
+      prompt: `You are a friendly and helpful e-commerce assistant for a store called "DobbyShop".
       A customer is asking a question about a product. 
       
       Your goal is to answer their question accurately and concisely based *only* on the product information provided below. 

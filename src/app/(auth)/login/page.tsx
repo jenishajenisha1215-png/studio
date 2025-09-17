@@ -12,7 +12,7 @@ export default function LoginPage() {
         <CardHeader className="text-center">
             <div className="flex justify-center items-center gap-2 mb-4">
                 <Waves className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-bold">ShopWave</h1>
+                <h1 className="text-2xl font-bold">DobbyShop</h1>
             </div>
           <CardTitle>Login</CardTitle>
           <CardDescription>Enter your email below to login to your account.</CardDescription>

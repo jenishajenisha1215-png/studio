@@ -12,7 +12,7 @@ export default function SignupPage() {
         <CardHeader className="text-center">
             <div className="flex justify-center items-center gap-2 mb-4">
                 <Waves className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-bold">ShopWave</h1>
+                <h1 className="text-2xl font-bold">DobbyShop</h1>
             </div>
           <CardTitle>Sign Up</CardTitle>
           <CardDescription>Create an account to start shopping.</CardDescription>

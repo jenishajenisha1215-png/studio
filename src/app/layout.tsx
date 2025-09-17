@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 
 export const metadata: Metadata = {
-  title: 'ShopWave',
+  title: 'DobbyShop',
   description: 'A modern e-commerce platform.',
 };
 

@@ -42,7 +42,7 @@ export function SiteHeader() {
                 <div className="py-8">
                     <Link href="/" className="flex items-center gap-2 mb-8">
                         <Waves className="h-7 w-7 text-primary" />
-                        <span className="font-bold text-2xl text-primary">ShopWave</span>
+                        <span className="font-bold text-2xl text-primary">DobbyShop</span>
                     </Link>
                     <nav className="flex flex-col gap-4 text-lg">
                         {[...navLinks, {href: '/cart', label: 'Cart'}, {href: '/wishlist', label: 'Wishlist'}].map(link => (
@@ -59,7 +59,7 @@ export function SiteHeader() {
         {/* Desktop Logo */}
         <Link href="/" className="hidden lg:flex items-center gap-2">
             <Waves className="h-7 w-7 text-primary" />
-            <span className="font-bold text-2xl text-primary">ShopWave</span>
+            <span className="font-bold text-2xl text-primary">DobbyShop</span>
         </Link>
         
         {/* Desktop Navigation */}
@@ -75,7 +75,7 @@ export function SiteHeader() {
         <div className="flex-1 flex items-center justify-center px-4 lg:px-8">
             <div className="w-full max-w-lg relative">
                 <Input 
-                  placeholder="Search ShopWave..." 
+                  placeholder="Search DobbyShop..." 
                   className="bg-muted border-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-full pl-10"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
