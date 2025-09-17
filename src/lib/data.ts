@@ -133,7 +133,7 @@ export const products: Product[] = [
     description: 'An elegant leather watch with a timeless design. Features a stainless steel case and a genuine leather strap.',
     price: 229.99,
     category: 'Accessories',
-    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpM5e3s3R2Z-y2eJk5i_n3X5r7U9zX_gQ&s',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRalNAuq5Z1ovE20XEj3m9jNdJHLUM-odKO-Q&s',
     imageHint: 'leather watch',
     reviews: [
       { id: 'r16', author: 'James Wilson', rating: 5, text: 'A truly beautiful timepiece. It feels and looks much more expensive than it is.', date: '2024-07-15' },
