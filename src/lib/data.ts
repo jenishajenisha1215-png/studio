@@ -43,7 +43,7 @@ export const products: Product[] = [
     description: 'A premium, non-slip yoga mat that provides excellent cushioning and support for your practice.',
     price: 49.99,
     category: 'Sports & Outdoors',
-    imageUrl: 'https://picsum.photos/seed/5/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNs1l9tRxOYj5Ungf2qLmt83gicq0hSwsnFA&s',
     imageHint: 'yoga mat'
   },
   {
