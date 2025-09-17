@@ -1,21 +1,79 @@
 "use client";
 
+import { useState } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { products } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import { Heart, ShoppingCart } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Heart, ShoppingCart, Sparkles } from 'lucide-react';
 import { useCart } from '@/hooks/use-cart';
 import { useWishlist } from '@/hooks/use-wishlist';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/lib/types';
+import { answerProductQuestion } from '@/ai/flows/answer-product-question';
 
 export function generateStaticParams() {
   return products.map((product) => ({
     id: product.id,
   }))
 }
+
+function ProductQuestionAI({ product }: { product: Product }) {
+  const [question, setQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleAskQuestion = async () => {
+    if (!question.trim()) return;
+
+    setIsLoading(true);
+    setAnswer('');
+    try {
+      const result = await answerProductQuestion({ productId: product.id, question });
+      setAnswer(result.answer);
+    } catch (error) {
+      console.error(error);
+      setAnswer("Sorry, I couldn't get an answer for that. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Card className="mt-8 lg:mt-12 bg-card">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-xl">
+          <Sparkles className="h-5 w-5 text-accent" />
+          Ask a question
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex gap-2">
+          <Input 
+            placeholder={`e.g., "Is this guitar good for beginners?"`}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleAskQuestion()}
+            disabled={isLoading}
+          />
+          <Button onClick={handleAskQuestion} disabled={isLoading}>
+            {isLoading ? 'Thinking...' : 'Ask'}
+          </Button>
+        </div>
+        {(isLoading || answer) && (
+          <div className="mt-4 p-4 border rounded-md bg-muted/50">
+            {isLoading && <p className="text-muted-foreground animate-pulse">Finding an answer...</p>}
+            {answer && <p className="text-card-foreground leading-relaxed">{answer}</p>}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const product = products.find(p => p.id === params.id) as Product;
@@ -76,6 +134,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           </div>
         </div>
       </div>
+
+      <ProductQuestionAI product={product} />
+
     </div>
   );
 }
