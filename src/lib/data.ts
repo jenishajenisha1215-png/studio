@@ -70,7 +70,7 @@ export const products: Product[] = [
     description: 'A set of four beautifully designed ceramic mugs, perfect for your morning coffee or tea.',
     price: 39.99,
     category: 'Kitchenware',
-    imageUrl: 'https://picsum.photos/seed/8/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeDWuGMI7PzzT1UyAW-f1qVQ8s9-34y1AYVA&s',
     imageHint: 'ceramic mugs'
   },
 ];
