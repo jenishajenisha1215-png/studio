@@ -63,7 +63,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </Button>
         </CardHeader>
         <CardContent className="pt-4 flex-1 px-4">
-          <CardTitle className="text-base font-medium leading-tight mt-1 group-hover:text-primary transition-colors">{product.name}</CardTitle>
+          <CardTitle className="text-lg font-medium leading-snug mt-1 group-hover:text-primary transition-colors">{product.name}</CardTitle>
           <p className="text-lg font-bold mt-1">${product.price.toFixed(2)}</p>
         </CardContent>
         <CardFooter className="px-4 pb-4">
