@@ -120,7 +120,7 @@ export const products: Product[] = [
     description: 'Comfortable and versatile chino pants, perfect for any occasion. Made from a soft cotton blend with a modern fit.',
     price: 59.99,
     category: 'Apparel',
-    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf_sVAa5aJUTsoSMTY2t2_w-A3s2Qk8_Mrdg&s',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSanqGDUZ-EFOpl2im4KwJ6Brm0QD-mcjDGg&s',
     imageHint: 'chino pants',
     reviews: [
       { id: 'r14', author: 'Daniel Lee', rating: 5, text: 'These pants are a perfect fit and very comfortable. Great for both work and casual outings.', date: '2024-07-10' },
