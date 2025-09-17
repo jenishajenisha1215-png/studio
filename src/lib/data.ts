@@ -127,4 +127,17 @@ export const products: Product[] = [
       { id: 'r15', author: 'Sarah Miller', rating: 4, text: 'Good quality and they look very stylish. I wish they came in more colors.', date: '2024-07-11' },
     ],
   },
+  {
+    id: '11',
+    name: 'Classic Leather Watch',
+    description: 'An elegant leather watch with a timeless design. Features a stainless steel case and a genuine leather strap.',
+    price: 229.99,
+    category: 'Accessories',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpM5e3s3R2Z-y2eJk5i_n3X5r7U9zX_gQ&s',
+    imageHint: 'leather watch',
+    reviews: [
+      { id: 'r16', author: 'James Wilson', rating: 5, text: 'A truly beautiful timepiece. It feels and looks much more expensive than it is.', date: '2024-07-15' },
+      { id: 'r17', author: 'Emily Johnson', rating: 4, text: 'I love the classic look of this watch. The leather strap is a bit stiff at first but softens up nicely.', date: '2024-07-16' },
+    ],
+  },
 ];
