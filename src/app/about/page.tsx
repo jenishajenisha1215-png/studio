@@ -17,12 +17,12 @@ export default function AboutPage() {
         <div className="mt-12 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-lg border">
             <Image
-              src="https://picsum.photos/seed/shop-team/800/600"
-              alt="The DobbyShop Team"
+              src="https://picsum.photos/seed/shopping-app/800/600"
+              alt="Online shopping with DobbyShop"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
-              data-ai-hint="team collaboration"
+              data-ai-hint="online shopping"
             />
           </div>
           <div className="space-y-6">
