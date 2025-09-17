@@ -25,7 +25,7 @@ export const products: Product[] = [
     description: 'A sleek and stylish bookshelf to organize your favorite reads. Made from sustainable wood.',
     price: 149.99,
     category: 'Furniture',
-    imageUrl: 'https://picsum.photos/seed/3/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQoL7wqQXHgH-_uYlASMyNmTW_dh9bBROGRA&s',
     imageHint: 'bookshelf'
   },
   {
