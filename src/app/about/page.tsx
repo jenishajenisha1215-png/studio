@@ -10,7 +10,7 @@ export default function AboutPage() {
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">About DobbyShop</h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-            We're not just a store; we're a destination for discovery. Join us on a journey to find products that inspire, innovate, and elevate your everyday.
+            Welcome to DobbyShop — where shopping is easy, fun, and just a click away! We bring you the best products, from electronics to fashion and everything in between, all at great prices.
           </p>
         </div>
 
