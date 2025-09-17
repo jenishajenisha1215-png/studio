@@ -10,10 +10,12 @@ import { useCart } from '@/hooks/use-cart';
 import { CartSheet } from './cart-sheet';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
 import { useWishlist } from '@/hooks/use-wishlist';
+import { useSearch } from '@/hooks/use-search';
 
 export function SiteHeader() {
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
+  const { searchQuery, setSearchQuery } = useSearch();
 
   const navLinks = [
     { href: '/', label: 'Home' },
@@ -35,7 +37,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="left">
                 <SheetHeader>
-                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                  <SheetTitle>Navigation</SheetTitle>
                 </SheetHeader>
                 <div className="py-8">
                     <Link href="/" className="flex items-center gap-2 mb-8">
@@ -72,7 +74,12 @@ export function SiteHeader() {
         {/* Search Bar */}
         <div className="flex-1 flex items-center justify-center px-4 lg:px-8">
             <div className="w-full max-w-lg relative">
-                <Input placeholder="Search ShopWave..." className="bg-muted border-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-full pl-10" />
+                <Input 
+                  placeholder="Search ShopWave..." 
+                  className="bg-muted border-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0 rounded-full pl-10"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
                     <Search className="h-5 w-5" />
                 </div>
