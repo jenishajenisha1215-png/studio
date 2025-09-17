@@ -33,6 +33,7 @@ export function SiteHeader() {
                     </Link>
                     <nav className="flex flex-col gap-4 text-lg">
                         <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+                        <Link href="/about" className="hover:text-primary transition-colors">About Us</Link>
                         <Link href="/admin" className="hover:text-primary transition-colors">Admin</Link>
                         <Link href="/cart" className="hover:text-primary transition-colors">Cart</Link>
                         <Link href="/wishlist" className="hover:text-primary transition-colors">Wishlist</Link>
