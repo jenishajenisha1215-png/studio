@@ -34,7 +34,7 @@ export const products: Product[] = [
     description: 'Brew cafe-quality espresso at home with this professional-grade machine. Easy to use and clean.',
     price: 499.99,
     category: 'Home Appliances',
-    imageUrl: 'https://picsum.photos/seed/4/600/600',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL4dMbqdZplPC8LkLtvsQ2d7A1E2wV9JE-lA&s',
     imageHint: 'espresso machine'
   },
   {
